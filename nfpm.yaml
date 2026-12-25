@@ -1,0 +1,32 @@
+# nfpm configuration used to package the official age binaries as deb and rpm
+# packages.
+#
+# The version, architecture and staging paths are provided via environment
+# variables by scripts/package-release.sh, as nfpm expands ${VAR} references
+# found in this file.
+#
+# Manual example (from a staging tree rooted at ./pkg):
+#
+#	NFPM_ARCH=amd64 NFPM_VERSION=1.4.0 \
+#	nfpm package -f nfpm.yaml -p deb -t age-linux-amd64.deb
+
+name: age
+arch: ${NFPM_ARCH}
+platform: linux
+version: ${NFPM_VERSION}
+section: utils
+priority: optional
+maintainer: Filippo Valsorda <filippo@filippo.io>
+vendor: FiloSottile
+homepage: https://github.com/FiloSottile/age
+license: BSD-3-Clause
+description: |
+  A simple, modern and secure file encryption tool, format, and Go library.
+
+  The package contains the age and age-keygen binaries and the auxiliary
+  tools shipped in the upstream release tarball.
+contents:
+  - src: ./pkg/usr/bin
+    dst: /usr/bin
+  - src: ./pkg/usr/share/doc/age/copyright
+    dst: /usr/share/doc/age/copyright
